@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#075b3b">
+<title>Hanya Mafi Sauki - Holy Quran</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#f3f7f3;color:#173c2b;
+  font-family:Arial,sans-serif
+}
+header{
+  background:#075b3b;color:white;text-align:center;
+  padding:24px 12px
+}
+header h1{font-size:22px}
+header h2{font-size:21px}
+header p{font-size:14px}
+main{max-width:900px;margin:auto;padding:14px}
+.card{
+  background:white;padding:17px;margin:13px 0;
+  border-radius:13px;box-shadow:0 2px 9px #0001
+}
+label{display:block;font-weight:bold;margin:10px 0}
+select,button{
+  width:100%;padding:13px;margin:6px 0;
+  border-radius:8px;font-size:16px
+}
+select{border:1px solid #aaa;background:white}
+button{
+  background:#087447;color:white;border:0;
+  font-weight:bold
+}
+button.gold{background:#c49a37;color:#172e20}
+button:disabled{opacity:.5}
+#status{
+  background:#e8f3eb;padding:12px;
+  border-radius:8px;font-size:14px;line-height:1.5
+}
+h3{color:#087447}
+.surah-heading{
+  text-align:center;font-size:25px;color:#087447
+}
+.surah-subtitle{text-align:center;color:#666}
+.section-title{
+  color:#087447;border-bottom:2px solid #e6eee8;
+  padding-bottom:8px
+}
+.bismillah{
+  direction:rtl;text-align:center;font-size:29px;
+  line-height:2;padding:16px 5px;color:#075b3b
+}
+.arabic{
+  direction:rtl;text-align:center;
+  font-family:"Times New Roman",serif;
+  font-size:29px;line-height:2.1;
+  color:#153c2b
+}
+.ayah-card{
+  background:#fff;border:1px solid #e4ebe5;
+  border-radius:12px;padding:13px;margin:12px 0
+}
+.ayah-text{direction:rtl;text-align:right}
+.ayah-number{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:31px;height:31px;border:1px solid #c49a37;
+  border-radius:50%;color:#9a7425;font-size:15px;
+  margin:0 5px;vertical-align:middle
+}
+.translation{
+  font-size:16px;line-height:1.9;
+  padding:12px 4px;border-bottom:1px solid #eee
+}
+.translation-number{
+  color:#087447;font-weight:bold;margin-right:7px
+}
+.translation-missing{
+  color:#777;font-style:italic
+}
+audio{width:100%;margin-top:10px}
+footer{
+  background:#075b3b;color:white;text-align:center;
+  padding:20px;margin-top:25px
+}
+.small{font-size:13px;color:#666;line-height:1.6}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>أَسْهَلُ طَرِيقٍ لِتَعَلُّمِ الْقُرْآنِ الْكَرِيمِ</h1>
+<h2>HANYA MAFI SAUKI</h2>
+<p>THE EASIEST WAY TO LEARN THE HOLY QUR'AN</p>
+<p>Arabic • Hausa • English</p>
+</header>
+
+<main>
+
+<div class="card">
+<h3>Assalamu Alaikum</h3>
+<p>Welcome to the Holy Qur'an learning app.</p>
+<p>Karanta Al-Qur'ani cikin Larabci, Hausa da Turanci.</p>
+</div>
+
+<div class="card">
+<h3>Choose a Surah / Zaɓi Surah</h3>
+<label for="surahSelect">All 114 Surahs</label>
+<select id="surahSelect">
+<option>Loading Surahs...</option>
+</select>
+<button id="openButton" onclick="loadSurah()">
+Open Complete Surah
+</button>
+<p id="status">Connecting to Qur'an services...</p>
+</div>
+
+<div class="card">
+<h3>Arabic Recitation / Karatun Larabci</h3>
+<p>Listen to the complete Surah in one continuous audio player.</p>
+<label for="reciter">Reciter</label>
+<select id="reciter">
+<option value="1">Mishary Rashid Alafasy</option>
+<option value="2">Abu Bakr Al Shatri</option>
+<option value="3">Nasser Al Qatami</option>
+<option value="4">Yasser Al Dosari</option>
+<option value="5">Hani Ar Rifai</option>
+</select>
+<audio id="arabicAudio" controls preload="none"></audio>
+<button onclick="playArabic()">Play Complete Surah</button>
+<button class="gold" onclick="stopArabic()">Stop Arabic Audio</button>
+</div>
+
+<div class="card">
+<h3>Hausa Voice / Muryar Hausa</h3>
+<p>Listen to the Hausa translation using a Hausa voice if your phone supports one.</p>
+<button onclick="speakHausa()">Read Hausa Translation Aloud</button>
+<button class="gold" onclick="stopSpeech()">Stop Voice</button>
+</div>
+
+<div class="card">
+<h3>English Voice</h3>
+<p>Listen to the English translation.</p>
+<button onclick="speakEnglish()">Read English Translation Aloud</button>
+<button class="gold" onclick="stopSpeech()">Stop Voice</button>
+</div>
+
+<div class="card" id="reading">
+<h2 class="surah-heading">الْقُرْآنُ الْكَرِيمُ</h2>
+<p>Select a Surah and press Open Complete Surah.</p>
+</div>
+
+<div class="card">
+<h3>About this app</h3>
+<p>Contains all 114 Surahs, Arabic text, Hausa translation, English translation and audio recitation.</p>
+<p class="small">
+Hausa translation source: QuranEnc.com, Hausa Gummi.
+English translation: Saheeh International, provided through AlQuran Cloud.
+Translations are interpretations of the meanings of the Qur'an.
+</p>
+<p class="small">
+Please refer to qualified Qur'an teachers for explanation.
+</p>
+</div>
+
+</main>
+
+<footer>
+<p>HANYA MAFI SAUKI DOMIN KOYON AL-QUR'ANI MAI GIRMA</p>
+<p>May Allah make learning the Holy Qur'an easy. Ameen.</p>
+</footer>
+
+<script>
+const QURAN_API = "https://api.alquran.cloud/v1";
+const HAUSA_API = "https://quranenc.com/api/v1";
+const AUDIO_API = "https://quranapi.pages.dev/api/audio/";
+
+let surahs = [];
+let selectedSurah = 1;
+let arabicAyahs = [];
+let hausaAyahs = [];
+let englishAyahs = [];
+let hausaText = "";
+let englishText = "";
+let speechParts = [];
+let speechIndex = 0;
+
+const selector = document.getElementById("surahSelect");
+const statusBox = document.getElementById("status");
+const reading = document.getElementById("reading");
+const audio = document.getElementById("arabicAudio");
+
+function status(message) {
+  statusBox.textContent = message;
+}
+
+async function getJSON(url) {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error("Connection error: " + response.status);
+  }
+  return await response.json();
+}
+
+function escapeHTML(value) {
+  return String(value == null ? "" : value).replace(/[&<>"']/g,
+    function(c) {
+      return {
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+      }[c];
+    });
+}
+
+function arabicNumber(number) {
+  return String(number).replace(/[0-9]/g, function(d) {
+    return "٠١٢٣٤٥٦٧٨٩"[Number(d)];
+  });
+}
+
+async function initialize() {
+  try {
+    status("Loading the list of 114 Surahs...");
+
+    const result = await getJSON(QURAN_API + "/surah");
+    surahs = result.data;
+
+    selector.innerHTML = "";
+
+    surahs.forEach(function(surah) {
+      const option = document.createElement("option");
+      option.value = surah.number;
+      option.textContent =
+        surah.number + ". " +
+        surah.englishName + " — " + surah.name;
+      selector.appendChild(option);
+    });
+
+    selector.value = "1";
+    status("All 114 Surahs are ready. Choose one to begin.");
+
+  } catch(error) {
+    status("Could not load Surahs. Check your internet and reload.");
+  }
+}
+
+async function loadSurah() {
+  selectedSurah = Number(selector.value);
+
+  if (!selectedSurah || selectedSurah < 1 || selectedSurah > 114) {
+    status("Please choose a Surah.");
+    return;
+  }
+
+  stopArabic();
+  stopSpeech();
+
+  audio.removeAttribute("src");
+  audio.load();
+
+  arabicAyahs = [];
+  hausaAyahs = [];
+  englishAyahs = [];
+  hausaText = "";
+  englishText = "";
+
+  reading.innerHTML = "<p>Loading the complete Surah...</p>";
+  status("Loading Arabic, Hausa and English translations...");
+
+  const openButton = document.getElementById("openButton");
+  openButton.disabled = true;
+
+  try {
+    // Arabic and English load independently of Hausa.
+    const arabicPromise = getJSON(
+      QURAN_API + "/surah/" +
+      selectedSurah + "/quran-uthmani"
+    );
+
+    const englishPromise = getJSON(
+      QURAN_API + "/surah/" +
+      selectedSurah + "/en.sahih"
+    );
+
+    const hausaPromise = getJSON(
+      HAUSA_API + "/translation/sura/hausa_gummi/" +
+      selectedSurah
+    );
+
+    const arabicResult = await arabicPromise;
+    const englishResult = await englishPromise;
+
+    arabicAyahs = arabicResult.data.ayahs;
+    englishAyahs = englishResult.data.ayahs;
+
+    // Hausa can fail without stopping Arabic and English.
+    try {
+      const hausaResult = await hausaPromise;
+      const list = hausaResult.result ||
+                   hausaResult.data ||
+                   hausaResult.translations;
+
+      if (Array.isArray(list)) {
+        hausaAyahs = list;
+      }
+    } catch(error) {
+      console.warn("Hausa translation could not load:", error);
+      hausaAyahs = [];
+    }
+
+    hausaText = hausaAyahs
+      .map(item => item.translation || "")
+      .join(" ");
+
+    englishText = englishAyahs
+      .map(item => item.text || "")
+      .join(" ");
+
+    displaySurah(arabicResult.data);
+
+    if (hausaAyahs.length) {
+      status("Surah loaded. Arabic, Hausa and English are available.");
+    } else {
+      status("Arabic and English loaded. Hausa translation could not load.");
+    }
+
+  } catch(error) {
+    reading.innerHTML =
+      "<p>Could not load the Arabic or English Surah text.</p>" +
+      "<p>Please check your internet and try again.</p>";
+
+    status("Loading problem: " + error.message);
+  } finally {
+    openButton.disabled = false;
+  }
+}
+
+function displaySurah(surahData) {
+  let html = "";
+
+  html += '<h2 class="surah-heading">' +
+    escapeHTML(surahData.name) + '</h2>';
+
+  html += '<p class="surah-subtitle">' +
+    escapeHTML(surahData.englishName) +
+    ' — ' + surahData.numberOfAyahs + ' Ayahs</p>';
+
+  html += '<h3 class="section-title">Arabic / Larabci</h3>';
+
+  // Each Arabic Ayah is displayed in its own separate card.
+  arabicAyahs.forEach(function(ayah) {
+    html += '<div class="ayah-card">';
+    html += '<div class="arabic ayah-text">';
+    html += escapeHTML(ayah.text);
+    html += ' <span class="ayah-number">' +
+      arabicNumber(ayah.numberInSurah) +
+      '</span>';
+    html += '</div></div>';
+  });
+
+  html += '<h3 class="section-title">Hausa Translation / Fassarar Hausa</h3>';
+
+  if (hausaAyahs.length) {
+    const hausaMap = {};
+
+    hausaAyahs.forEach(function(item) {
+      hausaMap[Number(item.aya)] = item.translation || "";
+    });
+
+    arabicAyahs.forEach(function(ayah) {
+      const number = Number(ayah.numberInSurah);
+      const translation = hausaMap[number];
+
+      html += '<div class="translation">';
+      html += '<span class="translation-number">' +
+        number + '.</span>';
+
+      if (translation) {
+        html += escapeHTML(translation);
+      } else {
+        html += '<span class="translation-missing">' +
+          'Hausa translation unavailable for this verse.' +
+          '</span>';
+      }
+
+      html += '</div>';
+    });
+
+  } else {
+    html += '<p class="translation-missing">' +
+      'Hausa translation could not be loaded. Check your internet and try again.' +
+      '</p>';
+  }
+
+  html += '<h3 class="section-title">English Translation</h3>';
+
+  englishAyahs.forEach(function(ayah) {
+    html += '<div class="translation">';
+    html += '<span class="translation-number">' +
+      ayah.numberInSurah + '.</span>';
+    html += escapeHTML(ayah.text);
+    html += '</div>';
+  });
+
+  reading.innerHTML = html;
+}
+
+async function playArabic() {
+  try {
+    if (!arabicAyahs.length) {
+      status("Please open a Surah first.");
+      return;
+    }
+
+    if (audio.src && audio.paused && audio.currentTime > 0) {
+      await audio.play();
+      return;
+    }
+
+    status("Finding the complete Surah recitation...");
+
+    const result = await getJSON(
+      AUDIO_API + selectedSurah + ".json"
+    );
+
+    const reciterNumber =
+      document.getElementById("reciter").value;
+
+    const reciterData = result[reciterNumber];
+
+    if (!reciterData) {
+      throw new Error("This reciter is not available.");
+    }
+
+    const audioURL =
+      reciterData.url || reciterData.originalUrl;
+
+    if (!audioURL) {
+      throw new Error("Audio file not found.");
+    }
+
+    audio.src = audioURL;
+    audio.load();
+
+    await audio.play();
+    status("Playing the complete Surah.");
+
+  } catch(error) {
+    status("Could not play audio: " + error.message);
+  }
+}
+
+function stopArabic() {
+  audio.pause();
+  audio.currentTime = 0;
+}
+
+function speakHausa() {
+  if (!hausaText) {
+    status("Hausa translation is not loaded. Open a Surah first.");
+    return;
+  }
+  speakLongText(hausaText, "ha");
+}
+
+function speakEnglish() {
+  if (!englishText) {
+    status("English translation is not loaded. Open a Surah first.");
+    return;
+  }
+  speakLongText(englishText, "en");
+}
+
+function speakLongText(text, language) {
+  if (!("speechSynthesis" in window)) {
+    status("Text-to-speech is not supported by this browser.");
+    return;
+  }
+
+  stopSpeech();
+
+  speechParts = text.match(/[^.!?]+[.!?]*/g) || [text];
+  speechIndex = 0;
+
+  const voices = window.speechSynthesis.getVoices();
+
+  let voice = null;
+
+  if (language === "ha") {
+    voice = voices.find(v =>
+      v.lang.toLowerCase().startsWith("ha")
+    );
+  } else {
+    voice = voices.find(v =>
+      v.lang.toLowerCase().startsWith("en")
+    );
+  }
+
+  function speakNext() {
+    if (speechIndex >= speechParts.length) {
+      status("Voice reading completed.");
+      return;
+    }
+
+    const part = speechParts[speechIndex];
+    const utterance = new SpeechSynthesisUtterance(part);
+
+    utterance.lang = language === "ha" ? "ha-NG" : "en";
+    utterance.rate = 0.85;
+
+    if (voice) {
+      utterance.voice = voice;
+    }
+
+    utterance.onend = function() {
+      speechIndex++;
+      speakNext();
+    };
+
+    utterance.onerror = function() {
+      status("Your phone could not read this voice. Check its speech settings.");
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  status(language === "ha"
+    ? "Starting Hausa voice..."
+    : "Starting English voice...");
+
+  speakNext();
+}
+
+function stopSpeech() {
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+  }
+
+  speechParts = [];
+  speechIndex = 0;
+}
+
+initialize();
+</script>
+
+</body>
+</html>
+function speakHausa() {
+  if (!hausaText) {
+    status("Please open a Surah first.");
+    return;
+  }
+  readTranslation(hausaText, "ha-NG");
+}
+
+function speakEnglish() {
+  if (!englishText) {
+    status("Please open a Surah first.");
+    return;
+  }
+  readTranslation(englishText, "en-NG");
+}
+
+function readTranslation(text, language) {
+  if (!window.speechSynthesis) {
+    status("Text-to-speech is not supported here. Open the app in Chrome.");
+    return;
+  }
+
+  window.speechSynthesis.cancel();
+
+  const voices = window.speechSynthesis.getVoices();
+  const isHausa = language.startsWith("ha");
+
+  let voice = isHausa
+    ? voices.find(v => v.lang.toLowerCase().startsWith("ha"))
+    : voices.find(v => v.lang.toLowerCase() === "en-ng") ||
+      voices.find(v => v.lang.toLowerCase().startsWith("en"));
+
+  if (isHausa && !voice) {
+    status("A Hausa speech voice is not available on this phone.");
+    return;
+  }
+
+  const parts = text.match(/.{1,180}(?:\s|$)/g) || [text];
+  let index = 0;
+
+  function nextPart() {
+    if (index >= parts.length) {
+      status("Voice reading completed.");
+      return;
+    }
+
+    const utterance = new SpeechSynthesisUtterance(parts[index]);
+    utterance.lang = language;
+    utterance.rate = 0.85;
+
+    if (voice) utterance.voice = voice;
+
+    utterance.onend = function() {
+      index++;
+      nextPart();
+    };
+
+    utterance.onerror = function(event) {
+      status("Voice error: " + event.error);
+    };
+
+    window.speechSynthesis.speak(utterance);
+  }
+
+  status("Starting translation voice...");
+  nextPart();
+}
+
+function stopSpeech() {
+  if (window.speechSynthesis) {
+    window.speechSynthesis.cancel();
+  }
+}
