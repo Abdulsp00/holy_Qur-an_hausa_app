@@ -1,0 +1,13 @@
+{
+  "background_color": "#ffffff",
+  "dir": "ltr",
+  "display": "standalone",
+  "name": "Hanya mafi sauki — Holy Qur'an",
+  "orientation": "any",
+  "scope": "/",
+  "short_name": "Hanya mafi sauki",
+  "start_url": "/",
+  "theme_color": "#075b3b",
+  "id": "/holy_Qur-an_hausa_app/",
+  "description": "The easiest way to lean the holy Qur'an in Arabic, Hausa, and English"
+}
